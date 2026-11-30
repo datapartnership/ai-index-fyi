@@ -269,6 +269,29 @@
     .hero-inner { align-items: flex-start; }
     .logo { height: 80px; }
   }
+
+  /* Print / PDF export (headless Chrome: --no-pdf-header-footer) */
+  @page { size: letter; margin: 0.5in 0; }
+  @page :first { margin-top: 0; }
+  @media print {
+    html { zoom: 0.66; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .site-header, .site-footer { display: none !important; }
+    .hero { padding: 28px 40px 18px !important; }
+    .hero-inner { max-width: none !important; }
+    .content { max-width: none; padding: 24px 40px; }
+    section.block { margin-bottom: 24px; break-inside: avoid; }
+    section.page-break { break-before: page; }
+    h2 { margin-bottom: 14px !important; }
+    p { line-height: 1.5 !important; max-width: 1000px !important; margin-bottom: 10px !important; }
+    ul.bullets { gap: 8px !important; }
+    .two-col { grid-template-columns: 1fr 1fr !important; gap: 48px !important; }
+    .two-col > div:nth-child(2) { border-left: 1px solid var(--panel-border) !important; padding-left: 48px !important; }
+    .building-towards { grid-template-columns: 1.26fr 0.82fr 1.02fr !important; gap: 32px !important; padding: 20px 28px !important; }
+    .building-towards .item:not(:first-child) { border-left: 1px solid #DDE2ED !important; padding-left: 32px !important; }
+    .components-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .support-footer { flex-direction: row !important; gap: 28px !important; }
+  }
 </style>
 </head>
 <body>
@@ -318,9 +341,9 @@
 
     <section class="block">
       <h2>What and Why</h2>
-      <p>AI is diffusing rapidly, and governments and multilateral institutions are directing billions toward digital infrastructure, skills programs, and labor policy. But they are acting with limited evidence on how AI adoption varies across countries and sectors.</p>
-      <p>The Global AI Adoption Index is a joint initiative of intergovernmental organizations, including the World Bank Group, IMF, and OECD, and leading AI companies — including Anthropic, Google, Microsoft, OpenAI, and OpenRouter. Unlike measures built on surveys or proxies, these organizations are working together on a harmonized method that leverages privacy-protected company data to track consumer chat and API adoption across countries, normalized against population, income, connectivity, and other national baselines.</p>
-      <p>These usage indicators would be supplemented with measures of conditions that shape adoption, including digital infrastructure, labor markets, and languages, drawing on complementary data and research from partners including Meta, LinkedIn, GitHub, and Ookla.</p>
+      <p>AI is diffusing rapidly, and governments and multilateral institutions are directing billions toward programs to equalize access and help countries benefit. But these decisions rest on thin evidence: we lack comparable, cross-country measures of where and how AI is being adopted, and of its effects on economies and labor markets.</p>
+      <p>The Global AI Adoption Index is an initiative of international organizations including the World Bank Group, IMF, and OECD, with leading AI and cloud companies, including Anthropic, Google, OpenAI, and OpenRouter. Together, we are developing harmonized adoption measures that use privacy-protected company data to track consumer use and API adoption across countries, normalized against population, income, connectivity, and other national baselines.</p>
+      <p>These usage indicators would be supplemented with measures of conditions that shape adoption, including digital infrastructure, labor markets, and languages, drawing on complementary data and research from partners including Meta, LinkedIn, and Ookla.</p>
     </section>
 
     <section class="block">
@@ -356,12 +379,12 @@
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block page-break">
       <h2>What We Aim to Measure as Quarterly Indices</h2>
       <ul class="bullets" style="margin-bottom: 20px;">
-        <li><span class="dot teal"></span><p><strong>Consumer adoption intensity and diffusion</strong> — quarterly measures of adoption, by country</p></li>
-        <li><span class="dot teal"></span><p><strong>How consumers use AI</strong> — harmonized sampling and taxonomy approaches across companies for analyzing how people use AI, by country</p></li>
-        <li><span class="dot teal"></span><p><strong>API adoption intensity</strong> — quarterly measure of API use, by country</p></li>
+        <li><span class="dot teal"></span><p><strong>Consumer adoption diffusion</strong> — quarterly measures of adoption, by country</p></li>
+        <li><span class="dot teal"></span><p><strong>How consumers use AI</strong> — harmonized sampling and taxonomy approaches across companies for analyzing how people use AI, by country </p></li>
+        <li><span class="dot teal"></span><p><strong>API adoption intensity</strong> — quarterly measure of API use, by country (tbc)</p></li>
         <li><span class="dot teal"></span><p><strong>How developers and firms use APIs</strong> — harmonized approach across companies for observing model choices and industries (tbc)</p></li>
       </ul>
       <div class="callout">Every indicator is normalized across a range of bases — population, GDP, GDP per capita, internet-connected population, working-age population, and median wage, among others.</div>
